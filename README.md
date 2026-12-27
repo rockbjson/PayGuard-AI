@@ -124,6 +124,115 @@ pip install -r requirements.txt
 
 If you already have a working PayGuard environment, activate that environment instead of creating a new one.
 
+## Revised analyses and supplementary materials
+
+This section documents the additional experiments conducted during the manuscript revision. The repository contains the original study materials, revision scripts and saved experimental outputs supplied as Supplementary File S1.
+
+All experiments use synthetic supplier-payment data. The financial analyses use illustrative assumptions and do not establish realised financial savings.
+
+### Reproducing the revised analyses
+
+Activate the PayGuard environment and run the following commands from the repository root. The commands create a separate `rerun` directory so that the supplied experimental outputs can be compared with newly generated results.
+
+Use the supplied dataset and saved analysis results when reproducing these experiments. Run the following commands before regenerating the original study outputs described in the next section.
+
+```bash
+conda activate payguard
+mkdir rerun
+```
+
+### 1. Original evaluation audit and chronological analysis
+
+This analysis investigates the original duplicate-detection failures and evaluates alternative screening policies using chronological training, validation and test partitions. It also examines the sensitivity of detection performance to rule weights and alert thresholds.
+
+```bash
+python payguard_revision_check.py --repo . --out rerun/my_first_check
+```
+
+**Supplied results:** `my_first_check/`
+
+### 2. Benchmark A — repeated chronological evaluation
+
+Benchmark A evaluates screening performance across ten additional synthetic ledgers generated using seeds 101–110. Seed 42 is retained as the original worked example. Screening policies are compared at a common review capacity of 4% of payments.
+
+```bash
+python payguard_revision_check.py --repo . --out rerun/my_multiseed_check --seeds 42 101 102 103 104 105 106 107 108 109 110
+```
+
+**Supplied results:** `my_multiseed_check/`
+
+The principal summary files are `seed_summary.csv`, `paired_seed_differences.csv` and `category_counts.csv`.
+
+### 3. Benchmark B — synthetic stress testing
+
+Benchmark B uses ten synthetic ledgers generated with seeds 201–210. It introduces legitimate payment exceptions, borderline discrepancies, genuine instalments and additional anomaly scenarios to evaluate screening performance under more challenging conditions.
+
+```bash
+python revision_replication/payguard_benchmark_b.py --repo . --out rerun/my_benchmark_b
+```
+
+**Supplied results:** `my_benchmark_b/`
+
+The experimental assumptions and scenario definitions are documented in `revision_replication/benchmark_b_protocol.txt`.
+
+### 4. Duplicate-detection audit
+
+The duplicate audit examines the availability of earlier matching payments and the additional false alerts associated with mandatory exact-match review across Benchmark A.
+
+```bash
+python revision_replication/audit_original_duplicates.py --repo . --out rerun/original_generator_audit
+```
+
+**Supplied results:** `revision_replication/original_generator_audit/`
+
+### 5. Bayesian approximation diagnostics
+
+The Bayesian reference analysis compares the original Automatic Differentiation Variational Inference (ADVI) estimates with an independent Markov chain Monte Carlo (MCMC) reference fit using the same training observations, predictors and priors.
+
+```bash
+python payguard_bayesian_reference.py --repo . --out rerun/my_bayesian_reference
+```
+
+**Supplied results:** `my_bayesian_reference/`
+
+- `coefficient_comparison.csv` — posterior coefficient estimates and credible intervals.
+- `diagnostics.json` — sampling settings and convergence diagnostics.
+
+### 6. Payment-timing policy comparison
+
+This analysis compares recorded payment dates, contractual due dates, blanket payment extensions and selective deferral within contractual terms. It evaluates financing benefits and overdue charges under alternative cost assumptions.
+
+```bash
+python payguard_payment_timing_check.py --repo . --out rerun/my_payment_timing_check
+```
+
+**Supplied results:** `my_payment_timing_check/timing_baselines.csv`
+
+### 7. Review-exposure prioritisation
+
+This analysis compares exposure-based alert ranking with payment-amount ranking using the same eligible alerts and investigation capacity. It evaluates the planted duplicate and overpayment value selected for review across Benchmark A.
+
+The analysis requires the chronological prediction files generated in Step 2.
+
+```bash
+python payguard_exposure_ranking_check.py --repo . --predictions rerun/my_multiseed_check --out rerun/my_exposure_ranking
+```
+
+**Supplied results:** `my_exposure_ranking/`
+
+- `ranking_summary.csv` — aggregate comparisons and sensitivity analyses.
+- `ranking_by_seed.csv` — individual ledger results.
+- `alert_rankings.csv` — transaction-level ranking decisions.
+
+### Reproducibility notes
+
+- Random seeds and experimental settings are specified in the corresponding scripts and output files.
+- The original stratified evaluation and subsequent chronological evaluations use different experimental designs.
+- The exact-match review policy is evaluated within the revision experiments.
+- Monetary amounts are expressed in synthetic monetary units (SMU).
+- Review exposure represents an illustrative investigation-prioritisation measure. Realised recoveries require operational investigation outcomes.
+- Repeated executions should use a fresh output directory to preserve previous results.
+
 ## Reproduce the project
 
 From the repository root:
