@@ -1,0 +1,7 @@
+comparison,requested_slots_per_ledger,scenario_factor,ledgers,held_out_payments,eligible_alerts,reviewed_per_policy,available_in_test_smu,available_in_alerts_smu,exposure_captured_smu,largest_captured_smu,difference_smu,exposure_monetary_cases,largest_monetary_cases,exposure_normal_reviews,largest_normal_reviews,exposure_pct_of_available_alert_value,largest_pct_of_available_alert_value,mean_difference_per_ledger_smu,paired_bootstrap_95_low_smu,paired_bootstrap_95_high_smu,ledgers_exposure_ahead,ledgers_tied
+primary,10,0.25,10,11249,402,100,2811212.77,1285628.81,1153690.75,1018466.95,135223.80,54,38,10,6,89.74,79.22,13522.38,7255.57,21132.50,9,1
+budget_5,5,0.25,10,11249,402,50,2811212.77,1285628.81,952487.73,797842.86,154644.87,27,20,6,4,74.09,62.06,15464.49,7145.51,23431.19,8,1
+budget_20,20,0.25,10,11249,402,200,2811212.77,1285628.81,1259187.68,1186266.41,72921.27,89,71,17,8,97.94,92.27,7292.13,4556.09,10078.86,9,1
+all_alerts_check,all,0.25,10,11249,402,402,2811212.77,1285628.81,1285628.81,1285628.81,0.00,127,127,20,20,100.00,100.00,0.00,0.00,0.00,0,10
+no_fallback,10,0.00,10,11249,402,100,2811212.77,1285628.81,1184552.98,1018466.95,166086.03,63,38,13,6,92.14,79.22,16608.60,10076.55,25043.54,10,0
+double_fallback,10,0.50,10,11249,402,100,2811212.77,1285628.81,1109524.35,1018466.95,91057.40,46,38,8,6,86.30,79.22,9105.74,2504.34,16751.52,5,5

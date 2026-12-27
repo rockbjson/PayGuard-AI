@@ -1,0 +1,7 @@
+schedule,payments,annualised_recorded_outflow_smu,spend_weighted_change_in_payment_days,payments_after_due_date,newly_late_payments_vs_recorded,formerly_late_payments_now_on_time,annualised_change_in_overdue_smu_days,annual_margin_before_discounts_at_0pct_late_rate_smu,annual_margin_before_discounts_at_9pct_late_rate_smu,annual_margin_before_discounts_at_18pct_late_rate_smu,break_even_annual_late_rate_pct_before_discounts
+recorded_payment_dates,5600,40643896.84476415,0.00000000,2717,0,0,0.00000000,0.00000000,0.00000000,0.00000000,
+pay_on_contractual_due_date,5600,40643896.84476415,0.16021676,0,0,2717,-152943461.30758253,1605.65754430,39317.74389411,77029.83024393,
+delay_up_to_30_days_within_terms,5600,40643896.84476415,3.74015252,2717,0,0,0.00000000,37482.99613856,37482.99613856,37482.99613856,
+delay_every_payment_10_days,5600,40643896.84476415,10.00000000,4801,2084,0,286687322.44436324,100217.82783640,29527.80312410,-41162.22158821,12.75937382
+delay_every_payment_20_days,5600,40643896.84476415,20.00000000,5487,2770,0,665967499.35420990,200435.65567281,36224.49144848,-127986.67277584,10.98537307
+delay_every_payment_30_days,5600,40643896.84476415,30.00000000,5568,2851,0,1067302532.11430418,300653.48350921,37482.99613856,-225687.49123209,10.28185713

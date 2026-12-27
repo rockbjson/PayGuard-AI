@@ -1,0 +1,27 @@
+{
+  "design_version": 1,
+  "design_reference_revision": "7f06cb0160839e9ac0801da2bfb67e5a04dcfcca",
+  "source_sha256": {
+    "detector.py": "6eb8b83ab2e70de19e9f95c611410a556c5d5da9aa249b10b25059870986b890",
+    "data_generator.py": "d78508b5db02b8503340e8989b638cad852362dfac43fc8a7b911a134c79fddb",
+    "payguard_revision_check.py": "401f6fbfcce59a44d27630381ca43e7a4fb11979789a53787dd4c1790ff7bc47"
+  },
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+  ],
+  "budget": 0.04,
+  "python": "3.12.13",
+  "numpy": "2.5.2",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.0",
+  "scipy": "1.18.0"
+}

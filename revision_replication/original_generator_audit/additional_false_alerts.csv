@@ -1,0 +1,14 @@
+transaction_id,prior_id,payment_date,payment_date_copy,score,anomaly_type_copy,matched_copy_of_this_payment,seed
+TXN-0000792,TXN-0004000,2026-06-10,2026-06-06,43.6,exact_duplicate,True,101
+TXN-0005558,TXN-0000114,2026-04-29,2026-04-28,30.1,exact_duplicate,True,102
+TXN-0000065,TXN-0000701,2026-04-29,2026-04-21,33.1,exact_duplicate,True,103
+TXN-0004273,TXN-0003366,2026-06-30,2026-06-29,36.0,exact_duplicate,True,104
+TXN-0002508,TXN-0003523,2026-05-01,2026-04-29,31.4,exact_duplicate,True,105
+TXN-0004304,TXN-0003736,2026-06-15,2026-06-08,32.0,exact_duplicate,True,105
+TXN-0000385,TXN-0001307,2026-04-28,2026-04-19,29.7,exact_duplicate,True,106
+TXN-0003584,TXN-0000178,2026-04-28,2026-04-26,35.8,exact_duplicate,True,106
+TXN-0000138,TXN-0000155,2026-05-06,2026-05-03,32.1,exact_duplicate,True,106
+TXN-0001194,TXN-0004183,2026-06-10,2026-06-08,29.2,exact_duplicate,True,108
+TXN-0002986,TXN-0004392,2026-06-10,2026-05-28,35.8,exact_duplicate,True,108
+TXN-0005385,TXN-0001092,2026-06-19,2026-06-15,36.1,exact_duplicate,True,109
+TXN-0003658,TXN-0003261,2026-07-29,2026-07-22,38.4,exact_duplicate,True,109

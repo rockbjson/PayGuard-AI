@@ -1,0 +1,37 @@
+{
+  "method": "independence Metropolis-Hastings",
+  "likelihood": "Bernoulli with logit link",
+  "prior_normal_sd": {
+    "intercept": 2.5,
+    "slopes": 1.5
+  },
+  "proposal": "multivariate t at posterior mode with shape equal to inverse Hessian times squared scale",
+  "proposal_df": 5,
+  "proposal_scale": 1.25,
+  "seeds": [
+    5101,
+    5102,
+    5103,
+    5104
+  ],
+  "initial_draw_from_proposal": true,
+  "warmup_per_chain": 2000,
+  "retained_per_chain": 12000,
+  "acceptance_by_chain": [
+    0.4240833333333333,
+    0.42983333333333335,
+    0.41675,
+    0.43483333333333335
+  ],
+  "max_rank_normalised_split_rhat": 1.001906269709948,
+  "importance_ess_for_proposal_check": 15693.789468493182,
+  "training_payments": 3920,
+  "training_anomalies": 196,
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "pandas": "2.3.3",
+    "sklearn": "1.9.0"
+  }
+}
