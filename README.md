@@ -331,6 +331,13 @@ Important limitations include:
 - the framework does not establish that a flagged transaction is fraudulent; and
 - production deployment would require temporal validation, security controls, investigator feedback, monitoring, and governance.
 
+## Implementation details
+- **Currency conversion (§3.3).** The legacy field `amount_usd` stores the paid amount converted from the payment currency into synthetic monetary units (SMU). `FX_TO_USD` maps each currency code to its fixed illustrative conversion factor. For review-exposure calculations, the paid amount and invoice amount are each converted using their respective currency codes.
+
+- **Near-duplicate invoice matching (§3.5.1).** The original batch rule compared invoices from the same supplier with invoice dates no more than 60 days apart. Invoice numbers were converted to uppercase and stripped of non-alphanumeric characters. A near match required a `SequenceMatcher` similarity ratio of at least 0.90 and strictly less than 1.00, together with a relative invoice-amount difference of at most 0.01. For invoice amounts `a` and `b`, this difference was calculated as `abs(a - b) / max(abs(a), abs(b), 1.0)`. The chronological evaluation also required the same invoice currency and considered only records with an earlier payment date.
+
+- **Logistic-regression bootstrap (§3.6.1).** Using random seed 7, each bootstrap resample drew 3,920 training transactions with replacement and refitted the L2-penalised logistic regression. All 1,000 fits were accepted in 1,000 attempts.
+
 ## Responsible use
 
 PayGuard AI is intended as an investigation-prioritisation and research prototype. Alerts are leads for human review, not accusations of misconduct. Any production use would require authorised data, privacy and security controls, auditable governance, and human oversight.
